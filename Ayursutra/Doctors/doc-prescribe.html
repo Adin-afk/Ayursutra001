@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Management | Receptionist Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --primary: #388e3c;
+            --secondary: #f9d923;
+            --sidebar: #f6fbe7;
+            --sidebar-active: #f9eab0;
+            --border: #e0e0d1;
+            --background: #fcfcf7;
+            --card: #fff;
+            --text: #26320a;
+            --success: #388e3c;
+            --muted: #888;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+         .sidebar {
+            width: 240px;
+            background: white;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 0 0 1rem 0;
+        }
+        .sidebar .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            padding: 1rem 1.5rem 0.55rem 1.5rem;
+            border-bottom: 1px solid var(--border) ;
+           
+        }
+        .sidebar .logo span {
+            background: var(--secondary);
+            color: var(--primary);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        .sidebar .user-info {
+            padding: 1rem 1.5rem 0.9rem 1.5rem;
+            background-color: var(--background);
+            border-bottom: 1px solid rgb(181, 168, 168);
+        }
+
+        .user-info h3{
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+        .user-info h5{
+            font-size: 0.7rem;
+            color: #888;
+            font-weight: 500;
+        }
+        .sidebar nav {
+            flex: 1;
+            margin-top: 1.2rem;
+        }
+        .sidebar nav ul {
+            list-style: none;
+            padding:10px;
+        }
+        .sidebar nav li {
+            margin-bottom: 0.4rem;
+            
+        }
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            transition: background 0.15s;
+            font-size: 12px;
+        }
+        .sidebar nav a.active,
+        .sidebar nav a:hover {
+            background: var(--sidebar-active);
+            color: var(--primary);
+        }
+        .sidebar .logout {
+            margin-top: auto;
+            padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+        }
+        .sidebar .logout a {
+            color: #888;
+            font-size: 1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+        .sidebar .logout a:hover {
+            color: var(--danger);
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            
+        }
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 2.2rem 1.2rem 2.2rem;
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+        }
+        .main-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .main-content {
+            flex: 1;
+            padding: 2.2rem 2.2rem 1.5rem 2.2rem;
+            background: var(--background);
+        }
+        .dashboard-title{
+            text-align: left;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .dashboard-desc{
+            margin-top: 0.1rem;
+            color: rgb(81, 81, 81);
+            font-size: 0.9rem;
+            font-weight: 500;
+
+        }
+       
+
+        .menu-toggle {
+            display: none;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(56,142,60,0.13);
+            margin-right: 1rem;
+            margin-left: 0;
+            align-self: center;
+        }
+        .menu-toggle:hover {
+            background: #256029;
+        }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      margin-top: 2rem;
+      gap: 20px;
+    }
+
+    .form-card {
+      flex: 2;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      padding: 25px;
+    }
+
+    .form-card h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      height: 80px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+    }
+
+    .form-row > div {
+      flex: 1;
+    }
+
+    .btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #2e8b57;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #256f47;
+    }
+
+    .right-sidebar {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .card button {
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 10px;
+      background-color: #f4f4f4;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .card button:hover {
+      background-color: #eaeaea;
+    }
+
+    .prescriptions {
+      text-align: center;
+    }
+
+    .prescriptions h3 {
+      font-size: 36px;
+      color: green;
+      margin: 0;
+    }
+
+    .prescriptions p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: #555;
+    }
+        
+        @media (max-width: 700px) {
+
+            .menu-toggle {
+                display: block;
+                position: static;
+            }
+            
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: -260px;
+                width: 220px;
+                height: 100vh;
+                z-index: 1002;
+                background: var(--sidebar);
+                box-shadow: 2px 0 16px rgba(0,0,0,0.08);
+                transition: left 0.3s;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .layout {
+                flex-direction: column;
+            }
+
+             .patient-card {
+    flex-direction: column;
+  }
+
+  .search-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-buttons {
+    justify-content: flex-start;
+  }
+
+            
+        }
+        </style>
+</head>
+<body>
+<div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span>🪔</span> AyurSutra
+        </div>
+        <div class="user-info">
+            <h3>Doctor001@ayurSutra.com</h3>
+            <h5>Clinic:DEL001</h5>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="doc-dash.html"> <i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="doc-prescribe.html" class="active"><i class="fa-solid fa-file"></i> Prescribe Treatment </a></li>
+                <li><a href="my-patient.html"> <i class="fa-solid fa-users"></i> My Patients </a></li>
+                <li><a href="report-progress.html"> <i class="fa-solid fa-chart-line"></i>  Treatment Progress </a></li>
+                <li><a href="doc-msg.html"><i class="fa-solid fa-bell"></i> Message/Alert</a></li>
+            </ul>
+        </nav>
+        <div class="logout">
+            <a href="../index.html"><span>↩</span> Logout</a>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="main">
+        <div class="main-header">
+            <button class="menu-toggle" aria-label="Open Menu">
+                <span>&#9776;</span>
+            </button>
+            <h2>Doctor Portal</h2>
+        </div>
+        <div class="main-content">
+            <div class="dashboard-title">Dashboard Overview</div>
+            <div class="dashboard-desc">Welcome back! Here's what's happening at your clinic today.</div>
+             <div class="container">
+    <!-- Left Section -->
+    <div class="form-card">
+      <h2>Treatment Prescription Form</h2>
+      <form id="treatmentForm">
+        <div class="form-group">
+          <label for="patient">Select Patient *</label>
+          <select id="patient" required>
+            <option value="">Choose a patient</option>
+            <option>John Doe</option>
+            <option>Jane Smith</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="therapy">Therapy Type *</label>
+          <select id="therapy" required>
+            <option value="">Choose therapy type</option>
+            <option>Panchakarma</option>
+            <option>Nasya</option>
+            <option>Raktamoshan</option>
+            <option>Shirodhara</option>
+            <option>Basti</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sessions">Number of Sessions</label>
+            <input type="text" id="sessions" placeholder="e.g., 5">
+          </div>
+          <div class="form-group">
+            <label for="frequency">Frequency</label>
+            <select id="frequency">
+              <option value="">Select frequency</option>
+              <option>Daily</option>
+              <option>Weekly</option>
+              <option>Bi-weekly</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="duration">Session Duration (minutes)</label>
+            <input type="text" id="duration" placeholder="e.g., 60">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Clinical Notes</label>
+          <textarea id="notes" placeholder="Diagnosis, symptoms, treatment rationale..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="instructions">Special Instructions for Therapist</label>
+          <textarea id="instructions" placeholder="Specific techniques, precautions, or modifications..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">+ Prescribe Treatment & Schedule with AI</button>
+      </form>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="right-sidebar">
+      <div class="card">
+        <button> <i class="fa-solid fa-calendar-days" style="margin-right:10px ;"></i> View Patient History</button>
+        <button> <i class="fa-solid fa-file-medical" style="margin-right:10px ;"></i> Previous Treatments</button>
+        <button><i class="fa-solid fa-book" style="margin-right:10px ;"></i> Patient Notes</button>
+      </div>
+      <div class="card prescriptions">
+        <h3 id="count">8</h3>
+        <p>Treatments prescribed</p>
+      </div>
+    </div>
+  </div>
+           
+                
+                </div>
+                </main>
+                </div>
+                <script>
+const menuBtn = document.querySelector('.menu-toggle');
+const sidebar = document.querySelector('.sidebar');
+const form = document.getElementById('treatmentForm');
+    const countEl = document.getElementById('count');
+    let count = parseInt(countEl.textContent);
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Basic validation (already required in form)
+      if (!document.getElementById('patient').value || !document.getElementById('therapy').value) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      // Simulate submission
+      alert('Treatment prescribed and scheduled with AI!');
+      form.reset();
+
+      // Increment today's prescriptions
+      count += 1;
+      countEl.textContent = count;
+    });
+
+// Toggle sidebar on menu button click
+menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sidebar.classList.toggle('active');
+});
+
+// Hide sidebar when clicking outside (on mobile)
+document.addEventListener('click', function(e) {
+    if (
+        window.innerWidth <= 700 &&
+        sidebar.classList.contains('active') &&
+        !sidebar.contains(e.target) &&
+        !menuBtn.contains(e.target)
+    ) {
+        sidebar.classList.remove('active');
+    }
+});
+</script>
+            </body>

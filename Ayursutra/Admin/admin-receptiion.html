@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Management | AyurSutra Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #388e3c;
+            --secondary: #f9d923;
+            --sidebar: #f6fbe7;
+            --sidebar-active: #f9eab0;
+            --border: #e0e0d1;
+            --background: #fcfcf7;
+            --card: #fff;
+            --text: #26320a;
+            --success: #388e3c;
+            --muted: #888;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+         .sidebar {
+            width: 240px;
+            background: white;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 0 0 1rem 0;
+        }
+        .sidebar .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            padding: 1rem 1.5rem 0.55rem 1.5rem;
+            border-bottom: 1px solid var(--border) ;
+           
+        }
+        .sidebar .logo span {
+            background: var(--secondary);
+            color: var(--primary);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        .sidebar .user-info {
+            padding: 1rem 1.5rem 0.9rem 1.5rem;
+            background-color: var(--background);
+            border-bottom: 1px solid rgb(181, 168, 168);
+        }
+
+        .user-info h3{
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+        .user-info h5{
+            font-size: 0.7rem;
+            color: #888;
+            font-weight: 500;
+        }
+        .sidebar nav {
+            flex: 1;
+            margin-top: 1.2rem;
+        }
+        .sidebar nav ul {
+            list-style: none;
+            padding:10px;
+        }
+        .sidebar nav li {
+            margin-bottom: 0.4rem;
+            
+        }
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            transition: background 0.15s;
+            font-size: 12px;
+        }
+        .sidebar nav a.active,
+        .sidebar nav a:hover {
+            background: var(--sidebar-active);
+            color: var(--primary);
+        }
+        .sidebar .logout {
+            margin-top: auto;
+            padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+        }
+        .sidebar .logout a {
+            color: #888;
+            font-size: 1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+        .sidebar .logout a:hover {
+            color: var(--danger);
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            
+        }
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 2.2rem 1.2rem 2.2rem;
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+        }
+        .main-header h2 {
+            margin-top: 0.7rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .main-content {
+            flex: 1;
+            padding: 2.2rem 2.2rem 1.5rem 2.2rem;
+            background: var(--background);
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            color: var(--text);
+        }
+        .page-desc {
+            color: #666;
+            margin-bottom: 1.1rem;
+            font-size: 0.97rem;
+        }
+        .doctor-actions-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1rem;
+        }
+        .add-btn {
+            background: var(--success);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.97rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.2s;
+        }
+        .add-btn:hover {
+            background: #256029;
+        }
+        .search-bar {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.97rem;
+            max-width: 260px;
+        }
+        .search-bar input {
+            border: none;
+            outline: none;
+            font-size: 0.97rem;
+            width: 100%;
+            background: transparent;
+        }
+        .doctors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.1rem;
+        }
+        .doctor-card {
+            background: var(--card);
+            border: 1px solid #dbeedb;
+            border-radius: 10px;
+            padding: 1rem 1.2rem 0.5rem 1.2rem;
+            min-width: 300px;
+            max-width: 370px;
+            flex: 1 1 300px;
+            box-shadow: 0 2px 8px rgba(56, 142, 60, 0.04);
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+            position: relative;
+            font-size: 0.97rem;
+        }
+        .doctor-card .doctor-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+        }
+        .doctor-card .doctor-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f5ede2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.97rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-right: 0.3rem;
+        }
+        .doctor-card .doctor-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .doctor-card .doctor-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.05rem;
+        }
+        .doctor-card .doctor-meta {
+            font-size: 0.97rem;
+            color: #666;
+            margin-bottom: 0.05rem;
+        }
+        .doctor-card .doctor-contact,
+        .doctor-card .doctor-phone,
+        .doctor-card .doctor-exp {
+            font-size: 0.95rem;
+            color: #444;
+            margin-bottom: 0.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .doctor-card .doctor-status {
+            font-size: 0.93rem;
+            font-weight: 600;
+            margin-bottom: 0.05rem;
+            display: inline-block;
+            padding: 0.15rem 0.7rem;
+            border-radius: 8px;
+        }
+        .doctor-card .doctor-status.available {
+            background: #e6f4ea;
+            color: var(--success);
+        }
+        .doctor-card .doctor-status.busy {
+            background: #f9fbe7;
+            color: #b2a673;
+        }
+        .doctor-card .doctor-status.leave {
+            background: #fbeaea;
+            color: var(--danger);
+        }
+        .doctor-card .doctor-patients {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            font-size: 0.93rem;
+            color: #666;
+        }
+        .doctor-card .doctor-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.7rem;
+            border-top: 1px solid #e0e0d1;
+            padding-top: 0.5rem;
+        }
+
+        .doctor-card .edit-btn {
+            background: none;
+            color: var(--muted);
+            border: none;
+            font-size: 0.97rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .doctor-card .edit-btn:hover {
+            color: var(--primary);
+        }
+        .doctor-card .delete-btn {
+            background: none;
+            color: var(--danger);
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-left: auto;
+        }
+        .doctor-card .delete-btn:hover {
+            color: #a00;
+        }
+        /* Edit Modal */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.18);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-bg.active {
+            display: flex;
+        }
+        .modal {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 32px rgba(56,142,60,0.13);
+            padding: 1.5rem 1.5rem;
+            min-width: 260px;
+            max-width: 95vw;
+            font-size: 0.97rem;
+        }
+        .modal h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .modal form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .modal label {
+            font-weight: 600;
+            margin-bottom: 0.1rem;
+        }
+        .modal input, .modal select {
+            padding: 0.5rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.97rem;
+            background: #f8fafc;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .modal-actions button {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.97rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .modal-actions .save-btn {
+            background: var(--primary);
+            color: #fff;
+        }
+        .modal-actions .cancel-btn {
+            background: #eee;
+            color: #444;
+        }
+        @media (max-width: 1100px) {
+            .doctors-list {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .main-content {
+                padding: 1rem 0.5rem 1rem 0.5rem;
+            }
+        }
+        @media (max-width: 700px) {
+            .sidebar {
+                display: none;
+            }
+            .main-header {
+                padding: 0.7rem 0.7rem;
+            }
+            .main-content {
+                padding: 0.7rem 0.5rem 1rem 0.5rem;
+            }
+            .doctor-card {
+                min-width: 0;
+                max-width: 100vw;
+            }
+        }
+        .menu-toggle {
+            display: none;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(56,142,60,0.13);
+            margin-right: 1rem;
+            margin-left: 0;
+            align-self: center;
+        }
+        .menu-toggle:hover {
+            background: #256029;
+        }
+        @media (max-width: 700px) {
+            .menu-toggle {
+                display: block;
+                position: static;
+            }
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: -260px;
+                width: 220px;
+                height: 100vh;
+                z-index: 1002;
+                background: var(--sidebar);
+                box-shadow: 2px 0 16px rgba(0,0,0,0.08);
+                transition: left 0.3s;
+                display: flex;
+                flex-direction: column;
+            }
+            .sidebar.active {
+                left: 0;
+            }
+            .layout {
+                flex-direction: column;
+            }
+        }
+
+       
+    </style>
+</head>
+<body>
+<div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span><i class="fa-solid fa-shield-halved"></i></span> AyurSutra Admin
+        </div>
+        <nav>
+            <ul>
+                <li><a href="admin-dash.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="admin-doc.html" ><i class="fa-solid fa-user-doctor"></i> Doctors</a></li>
+                <li><a href="admin-receptiion.html"class="active"><i class="fa-solid fa-user-tie"></i> Receptionist</a></li>
+                <li><a href="clinic-setup.html"><i class="fa-solid fa-hospital"></i> Clinic Setup</a></li>
+                <li><a href="admin-report.html"><i class="fa-solid fa-chart-line"></i> Report & Analysis</a></li>
+                <li><a href="admin-setting.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </nav>
+        <div class="logout">
+            <a href="../index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="main">
+        <div class="main-header">
+            <button class="menu-toggle" aria-label="Open Menu">
+                <span><i class="fa-solid fa-bars"></i></span>
+            </button>
+            <h2>Receptionist Management</h2>
+        </div>
+        <div class="main-content">
+            <div class="page-title">Receptionist Management</div>
+            <div class="page-desc">Manage Receptionist, their availability and schedule</div>
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search Receptionist...">
+            </div>
+            <div class="doctor-actions-bar">
+                <button class="add-btn"><i class="fa-solid fa-plus"></i> Add Receptionist</button>
+            </div>
+            </div>
+            <div class="doctors-list" id="doctorsList">
+                <div class="doctor-card" data-id="1">
+                    <div class="doctor-top">
+                        <div class="doctor-avatar">RS</div>
+                        <div class="doctor-info">
+                            <div class="doctor-name">Raj Sharma</div>
+                            <div class="doctor-contact"><i class="fa-solid fa-envelope"></i> raj.sharma@clinic.com</div>
+                            <div class="doctor-phone"><i class="fa-solid fa-phone"></i> +91 98765 43210</div>
+                            <div class="doctor-exp"><i class="fa-solid fa-briefcase"></i> 5 years experience</div>
+                            <span class="doctor-status available">Available</span>
+                        </div>
+                    </div>
+                    <div class="doctor-actions">
+                        <button class="edit-btn"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button class="delete-btn" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="doctor-card" data-id="2">
+                    <div class="doctor-top">
+                        <div class="doctor-avatar">PP</div>
+                        <div class="doctor-info">
+                            <div class="doctor-name">Priya Patel</div>
+                            <div class="doctor-contact"><i class="fa-solid fa-envelope"></i> priya.patel@clinic.com</div>
+                            <div class="doctor-phone"><i class="fa-solid fa-phone"></i> +91 98765 43211</div>
+                            <div class="doctor-exp"><i class="fa-solid fa-briefcase"></i> 3 years experience</div>
+                            <span class="doctor-status busy">Busy</span>
+                        </div>
+                    </div>
+                    <div class="doctor-actions">
+                        <button class="edit-btn"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button class="delete-btn" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="doctor-card" data-id="3">
+                    <div class="doctor-top">
+                        <div class="doctor-avatar">AV</div>
+                        <div class="doctor-info">
+                            <div class="doctor-name">Aman Verma</div>
+                            <div class="doctor-contact"><i class="fa-solid fa-envelope"></i> aman.verma@clinic.com</div>
+                            <div class="doctor-phone"><i class="fa-solid fa-phone"></i> +91 98765 43212</div>
+                            <div class="doctor-exp"><i class="fa-solid fa-briefcase"></i> 1 years experience</div>
+                            <span class="doctor-status available">Available</span>
+                        </div>
+                    </div>
+                    <div class="doctor-actions">
+                        <button class="edit-btn"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button class="delete-btn" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="doctor-card" data-id="4">
+                    <div class="doctor-top">
+                        <div class="doctor-avatar">HG</div>
+                        <div class="doctor-info">
+                            <div class="doctor-name">Harsh Gupta</div>
+                            <div class="doctor-contact"><i class="fa-solid fa-envelope"></i> harsh.gupta@clinic.com</div>
+                            <div class="doctor-phone"><i class="fa-solid fa-phone"></i> +91 98765 43213</div>
+                            <div class="doctor-exp"><i class="fa-solid fa-briefcase"></i> 2 years experience</div>
+                            <span class="doctor-status leave">On Leave</span>
+                        </div>
+                        <div class="doctor-patients">28 patients</div>
+                    </div>
+                    <div class="doctor-actions">
+                        <button class="edit-btn"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button class="delete-btn" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<!-- Edit Modal -->
+<div class="modal-bg" id="editModalBg">
+    <div class="modal" id="editModal">
+        <h3>Edit Doctor Information</h3>
+        <form id="editForm">
+            <label for="doctorName">Name</label>
+            <input type="text" id="doctorName" name="doctorName" required>
+            <label for="doctorMeta">Specialization</label>
+            <input type="text" id="doctorMeta" name="doctorMeta" required>
+            <label for="doctorEmail">Email</label>
+            <input type="email" id="doctorEmail" name="doctorEmail" required>
+            <label for="doctorPhone">Phone</label>
+            <input type="text" id="doctorPhone" name="doctorPhone" required>
+            <label for="doctorExp">Experience</label>
+            <input type="text" id="doctorExp" name="doctorExp" required>
+            <label for="doctorStatus">Status</label>
+            <select id="doctorStatus" name="doctorStatus">
+                <option value="available">Available</option>
+                <option value="busy">Busy</option>
+                <option value="leave">On Leave</option>
+            </select>
+            <label for="doctorPatients">Patients</label>
+            <input type="number" id="doctorPatients" name="doctorPatients" min="0" required>
+            <div class="modal-actions">
+                <button type="submit" class="save-btn">Save</button>
+                <button type="button" class="cancel-btn" id="cancelEdit">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+const menuBtn = document.querySelector('.menu-toggle');
+const sidebar = document.querySelector('.sidebar');
+menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sidebar.classList.toggle('active');
+});
+document.addEventListener('click', function(e) {
+    if (
+        window.innerWidth <= 700 &&
+        sidebar.classList.contains('active') &&
+        !sidebar.contains(e.target) &&
+        !menuBtn.contains(e.target)
+    ) {
+        sidebar.classList.remove('active');
+    }
+});
+
+// Edit Modal Logic
+const editModalBg = document.getElementById('editModalBg');
+const editForm = document.getElementById('editForm');
+const cancelEdit = document.getElementById('cancelEdit');
+let currentCard = null;
+
+// Open modal and populate form
+document.querySelectorAll('.edit-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        currentCard = btn.closest('.doctor-card');
+        editModalBg.classList.add('active');
+        editForm.doctorName.value = currentCard.querySelector('.doctor-name').textContent;
+        editForm.doctorMeta.value = currentCard.querySelector('.doctor-meta').textContent;
+        editForm.doctorEmail.value = currentCard.querySelector('.doctor-contact').textContent.replace(/^\s*\S+\s*/, '');
+        editForm.doctorPhone.value = currentCard.querySelector('.doctor-phone').textContent.replace(/^\s*\S+\s*/, '');
+        editForm.doctorExp.value = currentCard.querySelector('.doctor-exp').textContent.replace(/^\s*\S+\s*/, '');
+        editForm.doctorStatus.value = currentCard.querySelector('.doctor-status').classList.contains('available') ? 'available'
+            : currentCard.querySelector('.doctor-status').classList.contains('busy') ? 'busy'
+            : 'leave';
+        editForm.doctorPatients.value = parseInt(currentCard.querySelector('.doctor-patients').textContent) || 0;
+    });
+});
+
+// Save changes
+editForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (currentCard) {
+        currentCard.querySelector('.doctor-name').textContent = editForm.doctorName.value;
+        currentCard.querySelector('.doctor-meta').textContent = editForm.doctorMeta.value;
+        currentCard.querySelector('.doctor-contact').innerHTML = '<i class="fa-solid fa-envelope"></i> ' + editForm.doctorEmail.value;
+        currentCard.querySelector('.doctor-phone').innerHTML = '<i class="fa-solid fa-phone"></i> ' + editForm.doctorPhone.value;
+        currentCard.querySelector('.doctor-exp').innerHTML = '<i class="fa-solid fa-briefcase"></i> ' + editForm.doctorExp.value;
+        const statusSpan = currentCard.querySelector('.doctor-status');
+        statusSpan.textContent = editForm.doctorStatus.options[editForm.doctorStatus.selectedIndex].text;
+        statusSpan.className = 'doctor-status ' + editForm.doctorStatus.value;
+        currentCard.querySelector('.doctor-patients').textContent = editForm.doctorPatients.value + ' patients';
+    }
+    editModalBg.classList.remove('active');
+});
+
+// Cancel edit
+cancelEdit.addEventListener('click', function() {
+    editModalBg.classList.remove('active');
+});
+
+// Close modal on background click
+editModalBg.addEventListener('click', function(e) {
+    if (e.target === editModalBg) {
+        editModalBg.classList.remove('active');
+    }
+});
+
+// Delete doctor card
+document.querySelectorAll('.delete-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const card = btn.closest('.doctor-card');
+        card.parentNode.removeChild(card);
+    });
+});
+
+// Search filter
+document.getElementById('searchInput').addEventListener('input', function() {
+    const val = this.value.toLowerCase();
+    document.querySelectorAll('.doctor-card').forEach(card => {
+        const name = card.querySelector('.doctor-name').textContent.toLowerCase();
+        const meta = card.querySelector('.doctor-meta').textContent.toLowerCase();
+        if (name.includes(val) || meta.includes(val)) {
+            card.style.display = '';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+});
+</script>
+</body>
+</html>

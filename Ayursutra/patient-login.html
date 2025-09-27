@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor/Staff Login | AyurSutra</title>
+    <link rel="stylesheet" href="portal.css">
+    <style>
+
+/* Add or update in your <style> tag in doc-login.html */
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: linear-gradient(120deg, #388e3c 0%, #f9d923 100%);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 3.5rem auto 0 auto;
+    background: rgba(255, 253, 228, 0.97); /* Soft yellow-cream with slight transparency */
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(56, 142, 60, 0.18);
+    padding: 2.5rem 2rem 2rem 2rem;
+    text-align: center;
+    border: 2px solid #f9d923;
+}
+
+.login-container h1 {
+    color: #388e3c;
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    margin-top: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.login-form > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    width: 100%;
+}
+
+.login-form label {
+    margin-bottom: 0.2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #388e3c;
+}
+
+.login-form select,
+.login-form input {
+    margin-top: 0.1rem;
+    margin-bottom: 0.1rem;
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    background: #f9fbe7;
+    border: 1.5px solid #f9d923;
+    color: #26320a;
+}
+
+.login-form select:focus,
+.login-form input:focus {
+    border: 2px solid #388e3c;
+    background: #fffde4;
+}
+
+.login-form .btn {
+    margin-top: 1.1rem;
+    padding: 0.8rem 0;
+    font-size: 1.1rem;
+    border-radius: 22px;
+    background: #388e3c;
+    color: #fffde4;
+}
+
+.login-form .btn:hover {
+    background: #f9d923;
+    color: #388e3c;
+}
+
+.back-link {
+    color: #388e3c;
+}
+
+.back-link:hover {
+    color: #f9d923;
+}
+        @media (max-width: 500px) {
+            .login-container {
+                padding: 1.2rem 0.5rem 1rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <a href="portal.html" class="back-link">&larr; Back to Portal</a>
+        <h1>Patient Login</h1>
+        <form class="login-form">
+            <div>
+                <label for="clinic">Clinic Code</label>
+                <input type="text" id="clinic" name="clinic" placeholder="Enter Clinic Code" required>
+            </div>
+            <div>
+                <label for="email">Email ID</label>
+                <input type="text" id="email" name="email" placeholder="Enter Email ID" required>
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+            </div>
+            <a href="#" class="back-link" style="margin-top: -0.5rem; font-size: 0.9rem; align-self: flex-end;">Forgot Password?</a>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <a href="patient-registration.html" class="back-link" style="margin-top: 1rem; font-size: 0.9rem;">New User? Register Here</a>
+    </div>
+    <script>
+        const form = document.querySelector('.login-form');
+        form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        window.location.href = "Patients\\Patient-Overview.html";
+});
+        
+
+    </script>
+</body>
+</html>
